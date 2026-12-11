@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Shopping cart" %}{% endblock %}
+
+{% block content %}
+{% trans "Update" as update_label %}
+{% trans "Remove" as remove_label %}
+{% trans "Complete purchase" as checkout_label %}
+{% trans "Continue shopping" as continue_label %}
+{% trans "Sign in to checkout" as sign_in_checkout_label %}
+{% url 'accounts:login' as accounts_login_url %}
+
+<section>
+  <h1 class="text-3xl font-bold text-slate-900">{% trans "Shopping cart" %}</h1>
+  <p class="mt-2 text-sm text-slate-500">
+    {% if user.is_authenticated %}
+      {% trans "Your saved cart — items added before login were kept." %}
+    {% else %}
+      {% trans "Guest cart — sign in anytime and we will keep these items." %}
+    {% endif %}
+  </p>
+
+  {% if items %}
+    <div class="mt-8 space-y-4">
+      {% for item in items %}
+        <article class="panel-glass flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:p-5">
+          <a href="{{ item.product.get_absolute_url }}" class="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-slate-100">
+            <img src="{{ item.product.cover_image_url }}" alt="" class="h-full w-full object-cover">
+          </a>
+          <div class="min-w-0 flex-1">
+            <a href="{{ item.product.get_absolute_url }}" class="font-semibold text-slate-800 hover:text-sky-700">
+              {% localized item.product 'title' %}
+            </a>
+            <p class="mt-1 text-sm text-slate-500">{{ item.unit_price|money }} {% trans "each" %}</p>
+          </div>
+          <form method="post" action="{% url 'cart:update' item.product_id %}" class="flex items-center gap-2">
+            {% csrf_token %}
+            <input type="number" name="quantity" min="1" value="{{ item.quantity }}" class="form-input w-20">
+            {% ui_button label=update_label type="submit" variant="secondary" size="sm" %}
+          </form>
+          <p class="w-24 text-end font-semibold text-slate-800">{{ item.line_total|money }}</p>
+          <form method="post" action="{% url 'cart:remove' item.product_id %}">
+            {% csrf_token %}
+            {% ui_button label=remove_label type="submit" variant="danger" size="sm" %}
+          </form>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div class="panel-glass mt-8 flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-lg font-bold text-slate-900">
+        {% trans "Subtotal" %}: {{ cart.subtotal|money }}
+      </p>
+      <div class="flex flex-wrap gap-3">
+        {% url 'catalog:product_list' as shop_url %}
+        {% ui_button label=continue_label href=shop_url variant="secondary" %}
+        {% if user.is_authenticated %}
+          <form method="post" action="{% url 'cart:checkout' %}">
+            {% csrf_token %}
+            {% ui_button label=checkout_label type="submit" %}
+          </form>
+        {% else %}
+          {% ui_button label=sign_in_checkout_label href=accounts_login_url|add:"?next="|add:request.path %}
+        {% endif %}
+      </div>
+    </div>
+  {% else %}
+    <div class="panel-glass mt-8 rounded-2xl p-8 text-center">
+      <p class="text-slate-600">{% trans "Your cart is empty." %}</p>
+      <div class="mt-4 flex justify-center">
+        {% url 'catalog:product_list' as shop_url %}
+        {% ui_button label=continue_label href=shop_url %}
+      </div>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

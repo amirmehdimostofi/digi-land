@@ -1,0 +1,104 @@
+/* Digi Land — minimal extras that Tailwind CDN cannot express cleanly */
+
+:root {
+  --dl-sky: #0284c7;
+  --dl-cyan: #0891b2;
+  --dl-ink: #0f172a;
+  --dl-soft: #f0f9ff;
+  --dl-panel: rgba(255, 255, 255, 0.78);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", "Tahoma", "Vazirmatn", system-ui, sans-serif;
+  color: var(--dl-ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #bae6fd 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #a5f3fc 0%, transparent 50%),
+    linear-gradient(180deg, #f8fafc 0%, #e0f2fe 45%, #f0f9ff 100%);
+  min-height: 100vh;
+}
+
+[dir="rtl"] body {
+  font-family: "Vazirmatn", "Tahoma", "Segoe UI", sans-serif;
+}
+
+.site-shell {
+  backdrop-filter: blur(10px);
+}
+
+.brand-mark {
+  background: linear-gradient(135deg, #0369a1, #0e7490 55%, #155e75);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-band {
+  background:
+    linear-gradient(
+      115deg,
+      rgba(15, 23, 42, 0.88) 0%,
+      rgba(3, 105, 161, 0.78) 55%,
+      rgba(14, 116, 144, 0.72) 100%
+    ),
+    url("/static/img/hero-bg.jpg") center/cover no-repeat;
+}
+
+.form-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  padding: 0.75rem 1rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.country-select {
+  max-height: 3.25rem;
+}
+
+.country-select option {
+  padding: 0.35rem 0.5rem;
+}
+
+.form-input:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.25);
+}
+
+.rating-input {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.gallery-main {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.product-cover {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.price-strike {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+.panel-glass {
+  background: var(--dl-panel);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.star-gold {
+  color: #f59e0b;
+  letter-spacing: 0.05em;
+}

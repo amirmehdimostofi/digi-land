@@ -1,0 +1,23 @@
+{% if href %}
+<a href="{{ href }}"
+   class="inline-flex items-center justify-center gap-2 rounded-xl font-medium transition focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2
+   {% if size == 'sm' %}px-3 py-1.5 text-sm{% elif size == 'lg' %}px-6 py-3 text-base{% else %}px-4 py-2.5 text-sm{% endif %}
+   {% if variant == 'primary' %}bg-gradient-to-r from-sky-600 to-cyan-600 text-white hover:from-sky-500 hover:to-cyan-500 shadow-sm
+   {% elif variant == 'secondary' %}bg-white text-slate-700 border border-slate-200 hover:bg-slate-50
+   {% elif variant == 'ghost' %}bg-transparent text-sky-700 hover:bg-sky-50
+   {% elif variant == 'danger' %}bg-rose-600 text-white hover:bg-rose-500
+   {% else %}bg-gradient-to-r from-sky-600 to-cyan-600 text-white{% endif %}
+   {{ extra_class }}">{{ label }}</a>
+{% else %}
+<button type="{{ type|default:'button' }}"
+        {% if name %}name="{{ name }}"{% endif %}
+        {% if value %}value="{{ value }}"{% endif %}
+        class="inline-flex items-center justify-center gap-2 rounded-xl font-medium transition focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2
+   {% if size == 'sm' %}px-3 py-1.5 text-sm{% elif size == 'lg' %}px-6 py-3 text-base{% else %}px-4 py-2.5 text-sm{% endif %}
+   {% if variant == 'primary' %}bg-gradient-to-r from-sky-600 to-cyan-600 text-white hover:from-sky-500 hover:to-cyan-500 shadow-sm
+   {% elif variant == 'secondary' %}bg-white text-slate-700 border border-slate-200 hover:bg-slate-50
+   {% elif variant == 'ghost' %}bg-transparent text-sky-700 hover:bg-sky-50
+   {% elif variant == 'danger' %}bg-rose-600 text-white hover:bg-rose-500
+   {% else %}bg-gradient-to-r from-sky-600 to-cyan-600 text-white{% endif %}
+   {{ extra_class }}" {{ attrs }}>{{ label }}</button>
+{% endif %}

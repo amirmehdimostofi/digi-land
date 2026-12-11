@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Contact Us" %}{% endblock %}
+
+{% block content %}
+<section class="hero-band mb-10 overflow-hidden rounded-3xl px-6 py-10 text-white shadow-lg sm:px-10">
+  <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-100">
+    <i data-lucide="message-square" class="h-4 w-4"></i>
+    <span>{{ SITE_NAME }}</span>
+  </p>
+  <h1 class="mt-2 text-3xl font-bold sm:text-4xl">{% trans "Contact Us" %}</h1>
+  <p class="mt-3 max-w-xl text-sky-50/95">
+    {% trans "Questions about products, shipping, or your order? Our support team is here to help." %}
+  </p>
+</section>
+
+<section>
+  {% url 'pages:contact' as contact_page_url %}
+  {% include "components/contact_section.html" with contact_next=contact_page_url %}
+</section>
+{% endblock %}

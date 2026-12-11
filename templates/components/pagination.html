@@ -1,0 +1,29 @@
+{% load i18n %}
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="mt-10 flex flex-wrap items-center justify-center gap-2" aria-label="{% trans 'Pagination' %}">
+  {% if page_obj.has_previous %}
+    <a class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 hover:bg-sky-50"
+       href="?{{ page_param }}={{ page_obj.previous_page_number }}{% for key,value in request.GET.items %}{% if key != page_param %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+      {% trans "Previous" %}
+    </a>
+  {% endif %}
+
+  {% for num in page_obj.paginator.page_range %}
+    {% if num == page_obj.number %}
+      <span class="rounded-xl bg-gradient-to-r from-sky-600 to-cyan-600 px-3 py-2 text-sm font-semibold text-white">{{ num }}</span>
+    {% elif num == page_obj.number|add:'-1' or num == page_obj.number|add:'1' or num == 1 or num == page_obj.paginator.num_pages %}
+      <a class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 hover:bg-sky-50"
+         href="?{{ page_param }}={{ num }}{% for key,value in request.GET.items %}{% if key != page_param %}&{{ key }}={{ value }}{% endif %}{% endfor %}">{{ num }}</a>
+    {% elif num == page_obj.number|add:'-2' or num == page_obj.number|add:'2' %}
+      <span class="px-1 text-slate-400">…</span>
+    {% endif %}
+  {% endfor %}
+
+  {% if page_obj.has_next %}
+    <a class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 hover:bg-sky-50"
+       href="?{{ page_param }}={{ page_obj.next_page_number }}{% for key,value in request.GET.items %}{% if key != page_param %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+      {% trans "Next" %}
+    </a>
+  {% endif %}
+</nav>
+{% endif %}

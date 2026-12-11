@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Products" %}{% endblock %}
+
+{% block content %}
+{% url 'catalog:product_list' as products_url %}
+{% trans "Apply filters" as apply_label %}
+{% trans "Reset" as reset_label %}
+{% trans "Show all products" as show_all_label %}
+
+<section class="hero-band mb-8 overflow-hidden rounded-3xl px-6 py-8 text-white sm:px-10">
+  <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-100">{{ SITE_NAME }}</p>
+      <h1 class="mt-1 text-3xl font-bold sm:text-4xl">
+        {% if active_category %}
+          {% localized active_category 'name' %}
+        {% else %}
+          {% trans "All products" %}
+        {% endif %}
+      </h1>
+      <p class="mt-2 text-sm text-sky-50/95">
+        {% blocktrans with n=page_obj.paginator.count %}{{ n }} gadgets available{% endblocktrans %}
+      </p>
+    </div>
+    <a href="{% url 'pages:home' %}" class="inline-flex items-center gap-1.5 text-sm font-medium text-sky-100 hover:text-white hover:underline">
+      <i data-lucide="arrow-left" class="h-4 w-4 rtl:rotate-180"></i>
+      <span>{% trans "Back to Home" %}</span>
+    </a>
+  </div>
+</section>
+
+{# Filter & Sort Bar #}
+<section class="panel-glass mb-8 rounded-3xl p-5 sm:p-6">
+  <form method="get" action="{{ products_url }}" class="space-y-4">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
+      {# Search #}
+      <div class="lg:col-span-3">
+        <label for="f-q" class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+          {% trans "Search" %}
+        </label>
+        <input id="f-q" type="search" name="q" value="{{ query }}"
+               placeholder="{% trans 'Search gadgets…' %}"
+               class="form-input !py-2 text-sm">
+      </div>
+
+      {# Category #}
+      <div class="lg:col-span-2">
+        <label for="f-cat" class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+          {% trans "Category" %}
+        </label>
+        <select id="f-cat" name="category" class="form-input !py-2 text-sm">
+          <option value="">{% trans "All categories" %}</option>
+          {% for cat in categories %}
+            <option value="{{ cat.slug }}" {% if active_category and active_category.id == cat.id %}selected{% endif %}>
+              {% localized cat 'name' %}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      {# Price Range #}
+      <div class="lg:col-span-3">
+        <span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+          {% trans "Price range ($)" %}
+        </span>
+        <div class="flex items-center gap-2" dir="ltr">
+          <input type="number" name="min_price" min="0" step="1" value="{{ min_price }}"
+                 placeholder="{% trans 'Min' %}"
+                 class="form-input !py-2 text-sm">
+          <span class="text-slate-400">–</span>
+          <input type="number" name="max_price" min="0" step="1" value="{{ max_price }}"
+                 placeholder="{% trans 'Max' %}"
+                 class="form-input !py-2 text-sm">
+        </div>
+      </div>
+
+      {# Minimum Rating #}
+      <div class="lg:col-span-2">
+        <label for="f-rating" class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+          {% trans "Minimum rating" %}
+        </label>
+        <select id="f-rating" name="min_rating" class="form-input !py-2 text-sm">
+          <option value="">{% trans "Any rating" %}</option>
+          <option value="4" {% if min_rating == "4" %}selected{% endif %}>4★ {% trans "& up" %}</option>
+          <option value="3" {% if min_rating == "3" %}selected{% endif %}>3★ {% trans "& up" %}</option>
+          <option value="2" {% if min_rating == "2" %}selected{% endif %}>2★ {% trans "& up" %}</option>
+          <option value="1" {% if min_rating == "1" %}selected{% endif %}>1★ {% trans "& up" %}</option>
+        </select>
+      </div>
+
+      {# Sort #}
+      <div class="lg:col-span-2">
+        <label for="f-sort" class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+          {% trans "Sort by" %}
+        </label>
+        <select id="f-sort" name="sort" class="form-input !py-2 text-sm">
+          <option value="newest" {% if sort == "newest" %}selected{% endif %}>{% trans "Newest" %}</option>
+          <option value="price_asc" {% if sort == "price_asc" %}selected{% endif %}>{% trans "Price: Low to High" %}</option>
+          <option value="price_desc" {% if sort == "price_desc" %}selected{% endif %}>{% trans "Price: High to Low" %}</option>
+          <option value="rating_desc" {% if sort == "rating_desc" %}selected{% endif %}>{% trans "Highest Rated" %}</option>
+          <option value="most_reviewed" {% if sort == "most_reviewed" %}selected{% endif %}>{% trans "Most Commented" %}</option>
+          <option value="best_selling" {% if sort == "best_selling" %}selected{% endif %}>{% trans "Best Sellers" %}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/70 pt-4">
+      <div class="flex flex-wrap items-center gap-4 text-sm text-slate-700">
+        <label class="inline-flex cursor-pointer items-center gap-2">
+          <input type="checkbox" name="on_sale" value="1" {% if on_sale %}checked{% endif %}
+                 class="h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500">
+          <span>{% trans "On sale only" %}</span>
+        </label>
+
+        <label class="inline-flex cursor-pointer items-center gap-2">
+          <input type="checkbox" name="has_reviews" value="1" {% if has_reviews %}checked{% endif %}
+                 class="h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500">
+          <span>{% trans "Has comments" %}</span>
+        </label>
+
+        <label class="inline-flex cursor-pointer items-center gap-2">
+          <input type="checkbox" name="in_stock" value="1" {% if in_stock %}checked{% endif %}
+                 class="h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500">
+          <span>{% trans "In stock" %}</span>
+        </label>
+      </div>
+
+      <div class="flex items-center gap-2">
+        {% if has_active_filters %}
+          {% ui_button label=reset_label href=products_url variant="secondary" size="sm" %}
+        {% endif %}
+        {% ui_button label=apply_label type="submit" size="sm" %}
+      </div>
+    </div>
+  </form>
+</section>
+
+{# Products Grid — 4 per row, 40 per page #}
+<section>
+  <div class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
+    {% for product in products %}
+      {% product_card product %}
+    {% empty %}
+      <div class="panel-glass col-span-full rounded-2xl p-10 text-center">
+        <p class="text-slate-600">{% trans "No products matched your filters." %}</p>
+        <div class="mt-4">
+          {% ui_button label=show_all_label href=products_url size="sm" %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% ui_pagination page_obj %}
+</section>
+{% endblock %}

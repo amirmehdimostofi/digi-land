@@ -1,0 +1,311 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+{% url 'catalog:product_list' as products_url %}
+{% url 'pages:home' as home_url %}
+{% trans "Shop all products" as shop_all_label %}
+{% trans "Browse best sellers" as best_sellers_cta %}
+{% trans "View all" as view_all_label %}
+{% trans "View product" as view_product_label %}
+
+{# 1. Hero Section #}
+<section class="hero-band relative overflow-hidden rounded-3xl px-6 py-10 text-white shadow-lg sm:px-10 lg:px-12 lg:py-14">
+  <div class="grid items-center gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <span class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-slate-900/35 px-3.5 py-1 text-xs font-medium tracking-wide text-sky-50 backdrop-blur">
+        <i data-lucide="sparkles" class="h-3.5 w-3.5 text-sky-300"></i>
+        <span>{{ SITE_NAME }} · {{ SITE_TAGLINE }}</span>
+      </span>
+
+      <h1 class="mt-5 text-3xl font-bold leading-tight tracking-tight text-white drop-shadow-sm sm:text-5xl">
+        {% trans "Next-gen digital gadgets, delivered to your door." %}
+      </h1>
+
+      <p class="mt-4 max-w-xl text-base leading-relaxed text-sky-50/95 sm:text-lg">
+        {% trans "Discover smartphones, ultrabooks, audio gear, wearables, and smart accessories — handpicked for reliability, fair pricing, and real buyer reviews." %}
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        {% ui_button label=shop_all_label href=products_url variant="secondary" size="lg" extra_class="!text-sky-900 !font-semibold" %}
+        {% ui_button label=best_sellers_cta href="#best-sellers" variant="ghost" size="lg" extra_class="!text-white !border !border-white/40 !bg-slate-900/25 hover:!bg-white/15" %}
+      </div>
+
+      <dl class="mt-9 grid max-w-lg grid-cols-3 gap-4 border-t border-white/20 pt-6">
+        <div>
+          <dt class="text-xs text-sky-100/90">{% trans "Curated Gadgets" %}</dt>
+          <dd class="mt-1 text-2xl font-bold">{{ total_products }}+</dd>
+        </div>
+        <div>
+          <dt class="text-xs text-sky-100/90">{% trans "Categories" %}</dt>
+          <dd class="mt-1 text-2xl font-bold">{{ total_categories }}</dd>
+        </div>
+        <div>
+          <dt class="text-xs text-sky-100/90">{% trans "Buyer Rating" %}</dt>
+          <dd class="mt-1 flex items-center gap-1 text-2xl font-bold">
+            <span>4.9</span>
+            <i data-lucide="star" class="h-5 w-5 fill-amber-400 text-amber-400"></i>
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    {% if hero_product %}
+    <div class="lg:col-span-5">
+      <div class="rounded-3xl border border-white/25 bg-slate-900/40 p-4 backdrop-blur-md shadow-xl">
+        <div class="relative overflow-hidden rounded-2xl bg-slate-900/30">
+          <img src="{{ hero_product.cover_image_url }}"
+               alt="{% localized hero_product 'title' %}"
+               class="h-64 w-full object-cover sm:h-72">
+          {% if hero_product.is_on_sale %}
+            <span class="absolute start-3 top-3 inline-flex items-center gap-1 rounded-full bg-emerald-500 px-3 py-1 text-xs font-semibold text-white shadow">
+              <i data-lucide="tag" class="h-3.5 w-3.5"></i>
+              <span>{% trans "Featured Deal" %}</span>
+            </span>
+          {% endif %}
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-3 px-1">
+          <div class="min-w-0">
+            <p class="truncate text-sm font-semibold text-white">{% localized hero_product 'title' %}</p>
+            <div class="mt-1 flex items-baseline gap-2">
+              {% if hero_product.is_on_sale %}
+                <span class="text-lg font-bold text-white">{{ hero_product.sale_price|money }}</span>
+                <span class="text-xs text-sky-100/80 line-through">{{ hero_product.price|money }}</span>
+              {% else %}
+                <span class="text-lg font-bold text-white">{{ hero_product.price|money }}</span>
+              {% endif %}
+            </div>
+          </div>
+          {% ui_button label=view_product_label href=hero_product.get_absolute_url variant="secondary" size="sm" extra_class="shrink-0 !text-sky-900" %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{# 2. Interactive Categories Explorer #}
+<section id="categories" class="mt-14 scroll-mt-24">
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wider text-sky-700">{% trans "Browse by category" %}</p>
+      <h2 class="mt-1 text-2xl font-bold text-slate-900">{% trans "Find the exact gadget you need" %}</h2>
+    </div>
+    <a href="{{ products_url }}" class="inline-flex items-center gap-1 text-sm font-medium text-sky-700 hover:text-sky-900 hover:underline">
+      <span>{% trans "Explore full catalog" %}</span>
+      <i data-lucide="arrow-right" class="h-4 w-4 rtl:rotate-180"></i>
+    </a>
+  </div>
+
+  <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+    {% for cat in categories %}
+      <a href="{{ products_url }}?category={{ cat.slug }}"
+         class="panel-glass group flex items-center gap-3 rounded-2xl p-4 transition hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md">
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-100 to-cyan-100 text-sky-700 transition group-hover:scale-105">
+          <i data-lucide="{{ cat.icon }}" class="h-5 w-5"></i>
+        </span>
+        <div class="min-w-0">
+          <p class="truncate text-sm font-semibold text-slate-800 group-hover:text-sky-700">
+            {% localized cat 'name' %}
+          </p>
+          <p class="text-xs text-slate-500">
+            {% blocktrans with n=cat.product_count %}{{ n }} items{% endblocktrans %}
+          </p>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{# 3. Best Sellers #}
+<section id="best-sellers" class="mt-14 scroll-mt-24">
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wider text-cyan-700">{% trans "Customer favorites" %}</p>
+      <h2 class="mt-1 text-2xl font-bold text-slate-900">{% trans "Best Sellers" %}</h2>
+    </div>
+    {% ui_button label=view_all_label href=products_url variant="secondary" size="sm" %}
+  </div>
+
+  <div class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
+    {% for product in best_sellers %}
+      {% product_card product %}
+    {% endfor %}
+  </div>
+</section>
+
+{# 4. Interactive Recommended / Hot Deals / New Arrivals Tabs #}
+<section id="recommended" class="mt-14 scroll-mt-24" data-product-tabs>
+  <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wider text-sky-700">{% trans "Picked for you" %}</p>
+      <h2 class="mt-1 text-2xl font-bold text-slate-900">{% trans "Recommended & Trending" %}</h2>
+    </div>
+
+    <div class="inline-flex rounded-2xl border border-slate-200 bg-white/80 p-1 shadow-sm" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab-btn="recommended"
+              class="tab-pill rounded-xl bg-gradient-to-r from-sky-600 to-cyan-600 px-4 py-2 text-sm font-medium text-white transition">
+        {% trans "Recommended" %}
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab-btn="deals"
+              class="tab-pill rounded-xl px-4 py-2 text-sm font-medium text-slate-600 transition hover:text-sky-700">
+        {% trans "Hot Deals" %}
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab-btn="new"
+              class="tab-pill rounded-xl px-4 py-2 text-sm font-medium text-slate-600 transition hover:text-sky-700">
+        {% trans "New Arrivals" %}
+      </button>
+    </div>
+  </div>
+
+  <div data-tab-panel="recommended" class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
+    {% for product in recommended_products %}
+      {% product_card product %}
+    {% endfor %}
+  </div>
+
+  <div data-tab-panel="deals" class="hidden grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
+    {% for product in hot_deals %}
+      {% product_card product %}
+    {% endfor %}
+  </div>
+
+  <div data-tab-panel="new" class="hidden grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
+    {% for product in new_arrivals %}
+      {% product_card product %}
+    {% endfor %}
+  </div>
+</section>
+
+{# 5. Why Digi Land Value Props #}
+<section class="mt-14">
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="panel-glass rounded-2xl p-5">
+      <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-sky-700">
+        <i data-lucide="truck" class="h-5 w-5"></i>
+      </div>
+      <h3 class="mt-3 font-semibold text-slate-900">{% trans "Fast Global Dispatch" %}</h3>
+      <p class="mt-1 text-sm text-slate-600">{% trans "Carefully packed digital cargo shipped promptly with live tracking." %}</p>
+    </div>
+    <div class="panel-glass rounded-2xl p-5">
+      <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-100 text-cyan-700">
+        <i data-lucide="shield-check" class="h-5 w-5"></i>
+      </div>
+      <h3 class="mt-3 font-semibold text-slate-900">{% trans "Quality Checked" %}</h3>
+      <p class="mt-1 text-sm text-slate-600">{% trans "Every gadget passes authenticity and hardware inspection before dispatch." %}</p>
+    </div>
+    <div class="panel-glass rounded-2xl p-5">
+      <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+        <i data-lucide="badge-check" class="h-5 w-5"></i>
+      </div>
+      <h3 class="mt-3 font-semibold text-slate-900">{% trans "Verified Buyer Reviews" %}</h3>
+      <p class="mt-1 text-sm text-slate-600">{% trans "Only real purchasers can post reviews, keeping ratings honest." %}</p>
+    </div>
+    <div class="panel-glass rounded-2xl p-5">
+      <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+        <i data-lucide="headphones" class="h-5 w-5"></i>
+      </div>
+      <h3 class="mt-3 font-semibold text-slate-900">{% trans "Responsive Support" %}</h3>
+      <p class="mt-1 text-sm text-slate-600">{% trans "Reach us anytime in English or Persian for pre- and post-sale help." %}</p>
+    </div>
+  </div>
+</section>
+
+{# 6. Positive Customer Comments / Testimonials #}
+<section id="testimonials" class="mt-14 scroll-mt-24">
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wider text-sky-700">{% trans "Loved by shoppers" %}</p>
+      <h2 class="mt-1 text-2xl font-bold text-slate-900">{% trans "What Our Customers Say" %}</h2>
+    </div>
+    <a href="{{ products_url }}" class="inline-flex items-center gap-1 text-sm font-medium text-sky-700 hover:underline">
+      <span>{% trans "Shop & share your review" %}</span>
+      <i data-lucide="arrow-right" class="h-4 w-4 rtl:rotate-180"></i>
+    </a>
+  </div>
+
+  <div class="grid gap-4 md:grid-cols-3">
+    {% if positive_reviews %}
+      {% for review in positive_reviews %}
+        <article class="panel-glass flex flex-col justify-between rounded-2xl p-5">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="star-gold text-base">{{ review.rating|stars }}</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+                <i data-lucide="check-circle-2" class="h-3.5 w-3.5"></i>
+                <span>{% trans "Verified buyer" %}</span>
+              </span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-slate-700">“{{ review.body|truncatechars:180 }}”</p>
+          </div>
+          <div class="mt-4 flex items-center justify-between border-t border-slate-200/70 pt-3 text-xs text-slate-500">
+            <a href="{{ review.product.get_absolute_url }}" class="truncate font-medium text-sky-700 hover:underline">
+              {% localized review.product 'title' %}
+            </a>
+            <span class="shrink-0">{{ review.created_at|date:"M j, Y" }}</span>
+          </div>
+        </article>
+      {% endfor %}
+    {% else %}
+      <article class="panel-glass flex flex-col justify-between rounded-2xl p-5">
+        <div>
+          <span class="star-gold text-base">★★★★★</span>
+          <p class="mt-3 text-sm leading-relaxed text-slate-700">
+            “{% trans "Ordered my laptop and earbuds together — arrived well-protected and exactly as described. The bilingual interface made checkout effortless." %}”
+          </p>
+        </div>
+        <div class="mt-4 flex items-center justify-between border-t border-slate-200/70 pt-3 text-xs text-slate-500">
+          <span class="font-semibold text-slate-700">{% trans "Sara K." %}</span>
+          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 font-medium text-emerald-700">
+            <i data-lucide="check-circle-2" class="h-3.5 w-3.5"></i>
+            <span>{% trans "Verified buyer" %}</span>
+          </span>
+        </div>
+      </article>
+
+      <article class="panel-glass flex flex-col justify-between rounded-2xl p-5">
+        <div>
+          <span class="star-gold text-base">★★★★★</span>
+          <p class="mt-3 text-sm leading-relaxed text-slate-700">
+            “{% trans "Great sale prices on smartwatches and audio gear. Signing in with my phone number took seconds and my cart items stayed right there." %}”
+          </p>
+        </div>
+        <div class="mt-4 flex items-center justify-between border-t border-slate-200/70 pt-3 text-xs text-slate-500">
+          <span class="font-semibold text-slate-700">{% trans "Daniel M." %}</span>
+          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 font-medium text-emerald-700">
+            <i data-lucide="check-circle-2" class="h-3.5 w-3.5"></i>
+            <span>{% trans "Verified buyer" %}</span>
+          </span>
+        </div>
+      </article>
+
+      <article class="panel-glass flex flex-col justify-between rounded-2xl p-5">
+        <div>
+          <span class="star-gold text-base">★★★★★</span>
+          <p class="mt-3 text-sm leading-relaxed text-slate-700">
+            “{% trans "Clean product galleries, clear specs, and honest reviews. Digi Land is now my go-to store whenever I need a reliable gadget." %}”
+          </p>
+        </div>
+        <div class="mt-4 flex items-center justify-between border-t border-slate-200/70 pt-3 text-xs text-slate-500">
+          <span class="font-semibold text-slate-700">{% trans "Reza T." %}</span>
+          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 font-medium text-emerald-700">
+            <i data-lucide="check-circle-2" class="h-3.5 w-3.5"></i>
+            <span>{% trans "Verified buyer" %}</span>
+          </span>
+        </div>
+      </article>
+    {% endif %}
+  </div>
+</section>
+
+{# 7. Contact Us & Interactive FAQ (shared component) #}
+<section id="contact" class="mt-14 scroll-mt-24">
+  {% include "components/contact_section.html" with contact_next=home_url|add:"#contact" %}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/home.js' %}"></script>
+{% endblock %}

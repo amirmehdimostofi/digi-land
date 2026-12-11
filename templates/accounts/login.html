@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Sign in" %}{% endblock %}
+
+{% block content %}
+{% trans "Send code" as send_code_label %}
+{% trans "Verify & continue" as verify_label %}
+{% trans "Use a different number" as different_number_label %}
+
+<section class="mx-auto max-w-md">
+  <div class="panel-glass rounded-3xl p-6 sm:p-8">
+    <h1 class="text-2xl font-bold text-slate-900">{% trans "Sign in / Sign up" %}</h1>
+    <p class="mt-2 text-sm text-slate-600">
+      {% trans "Choose your country, then enter your mobile number. New numbers get a profile automatically." %}
+    </p>
+
+    {% if step == "phone" or not otp_form %}
+      <form method="post" class="mt-6 space-y-4" id="phone-login-form">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="send_otp">
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700" for="id_country_filter">
+            {% trans "Country" %}
+          </label>
+          <input type="search"
+                 id="id_country_filter"
+                 dir="ltr"
+                 class="form-input mt-1"
+                 placeholder="{% trans 'Search country…' %}"
+                 autocomplete="off">
+          <select name="country" id="id_country" dir="ltr" class="form-input country-select mt-2" required>
+            {% for value, label in phone_form.country.field.choices %}
+              <option value="{{ value }}"
+                      {% if phone_form.country.value == value %}selected{% elif not phone_form.country.value and value == "NZ" %}selected{% endif %}>
+                {{ label }}
+              </option>
+            {% endfor %}
+          </select>
+          {% if phone_form.country.errors %}
+            <p class="mt-1 text-sm text-rose-600">{{ phone_form.country.errors|striptags }}</p>
+          {% endif %}
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700" for="id_national_number">
+            {% trans "Phone number" %}
+          </label>
+          <div class="mt-1 flex gap-2" dir="ltr">
+            <span id="dial-code-badge"
+                  class="inline-flex min-w-[4.5rem] items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-semibold text-sky-800">
+              +64
+            </span>
+            {{ phone_form.national_number }}
+          </div>
+          {% if phone_form.national_number.errors %}
+            <p class="mt-1 text-sm text-rose-600">{{ phone_form.national_number.errors|striptags }}</p>
+          {% endif %}
+          {% if phone_form.non_field_errors %}
+            <p class="mt-1 text-sm text-rose-600">{{ phone_form.non_field_errors|striptags }}</p>
+          {% endif %}
+          <p class="mt-1 text-xs text-slate-500">{% trans "Enter the number without the country code." %}</p>
+        </div>
+
+        {% ui_button label=send_code_label type="submit" extra_class="w-full" %}
+      </form>
+    {% endif %}
+
+    {% if step == "otp" and otp_form %}
+      <div class="mt-6 rounded-2xl border border-sky-100 bg-sky-50/70 p-4 text-sm text-sky-900">
+        {% blocktrans with phone=phone_display %}Code sent to {{ phone }}. Valid for 120 seconds.{% endblocktrans %}
+      </div>
+      <form method="post" class="mt-4 space-y-4">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="verify_otp">
+        <input type="hidden" name="next" value="{{ next }}">
+        {{ otp_form.phone }}
+        <label class="block text-sm font-medium text-slate-700" for="{{ otp_form.code.id_for_label }}">
+          {{ otp_form.code.label }}
+        </label>
+        {{ otp_form.code }}
+        {% if otp_form.code.errors %}
+          <p class="text-sm text-rose-600">{{ otp_form.code.errors|striptags }}</p>
+        {% endif %}
+        {% ui_button label=verify_label type="submit" extra_class="w-full" %}
+      </form>
+      <p class="mt-3 text-center text-xs text-slate-500">{% trans "Resend is available after the current code expires." %}</p>
+      <a href="{% url 'accounts:login' %}?next={{ next|urlencode }}" class="mt-2 inline-block text-sm text-sky-700 hover:underline">
+        {{ different_number_label }}
+      </a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/auth.js' %}"></script>
+{% endblock %}

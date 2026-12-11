@@ -1,0 +1,144 @@
+{% load i18n static %}
+{% get_current_language as LANGUAGE_CODE %}
+{% url 'accounts:login' as accounts_login_url %}
+{% trans "Sign out" as sign_out_label %}
+{% trans "Sign in" as sign_in_label %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_CODE == 'fa' %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SITE_NAME }}{% endblock %} · {{ SITE_TAGLINE }}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="antialiased">
+  <div class="hidden" aria-hidden="true">
+    {% if messages %}
+      {% for message in messages %}
+        <div data-django-message data-level="{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <header class="site-shell sticky top-0 z-40 border-b border-slate-200/70 bg-white/75">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-6">
+        <a href="{% url 'pages:home' %}" class="group">
+          <p class="brand-mark text-2xl font-bold tracking-tight sm:text-3xl">{{ SITE_NAME }}</p>
+          <p class="text-xs text-slate-500 group-hover:text-sky-700">{{ SITE_TAGLINE }}</p>
+        </a>
+
+        <nav class="hidden items-center gap-1 md:flex" aria-label="{% trans 'Main navigation' %}">
+          <a href="{% url 'pages:home' %}"
+             class="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-sky-50 hover:text-sky-700">
+            <i data-lucide="home" class="h-4 w-4"></i>
+            <span>{% trans "Home" %}</span>
+          </a>
+          <a href="{% url 'catalog:product_list' %}"
+             class="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-sky-50 hover:text-sky-700">
+            <i data-lucide="layout-grid" class="h-4 w-4"></i>
+            <span>{% trans "Products" %}</span>
+          </a>
+          <a href="{% url 'pages:contact' %}"
+             class="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-sky-50 hover:text-sky-700">
+            <i data-lucide="mail" class="h-4 w-4"></i>
+            <span>{% trans "Contact" %}</span>
+          </a>
+        </nav>
+      </div>
+
+      <nav class="flex items-center gap-2 sm:gap-3">
+        <a href="{% url 'catalog:product_list' %}"
+           class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-sky-50 md:hidden">
+          <i data-lucide="layout-grid" class="h-4 w-4"></i>
+          <span>{% trans "Products" %}</span>
+        </a>
+
+        <form action="{% url 'core:set_language' %}" method="post" class="flex items-center">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <select name="language" onchange="this.form.submit()"
+                  class="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-sm text-slate-700">
+            <option value="en" {% if LANGUAGE_CODE == 'en' %}selected{% endif %}>EN</option>
+            <option value="fa" {% if LANGUAGE_CODE == 'fa' %}selected{% endif %}>FA</option>
+          </select>
+        </form>
+
+        <a href="{% url 'cart:detail' %}"
+           class="relative inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-sky-50">
+          <i data-lucide="shopping-cart" class="h-4 w-4 text-sky-700"></i>
+          <span>{% trans "Cart" %}</span>
+          <span data-cart-badge
+                class="ms-1 h-5 min-w-5 items-center justify-center rounded-full bg-sky-600 px-1 text-xs text-white {% if cart_item_count %}inline-flex{% else %}hidden{% endif %}">
+            {{ cart_item_count|default:0 }}
+          </span>
+        </a>
+
+        {% if user.is_authenticated %}
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            {% ui_button label=sign_out_label type="submit" variant="secondary" size="sm" %}
+          </form>
+        {% else %}
+          {% ui_button label=sign_in_label href=accounts_login_url size="sm" %}
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="mt-14 border-t border-slate-200/80 bg-white/60">
+    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 text-sm text-slate-500 sm:px-6 md:flex-row md:items-center md:justify-between">
+      <div>
+        <p><span class="font-semibold text-sky-800">{{ SITE_NAME }}</span> — {{ SITE_TAGLINE }}</p>
+        <p class="mt-1 text-xs">{% trans "Digital gadgets, delivered with care." %}</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-sm">
+        <a href="{% url 'pages:home' %}" class="hover:text-sky-700">{% trans "Home" %}</a>
+        <a href="{% url 'catalog:product_list' %}" class="hover:text-sky-700">{% trans "Products" %}</a>
+        <a href="{% url 'cart:detail' %}" class="hover:text-sky-700">{% trans "Cart" %}</a>
+        <a href="{% url 'pages:contact' %}" class="hover:text-sky-700">{% trans "Contact Us" %}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/toast.js' %}"></script>
+  <script src="{% static 'js/images.js' %}"></script>
+  <script src="{% static 'js/cart.js' %}"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

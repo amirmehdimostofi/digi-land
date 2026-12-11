@@ -1,0 +1,36 @@
+{% load i18n %}
+{% trans "Add" as add_label %}
+<article class="panel-glass flex h-full flex-col overflow-hidden rounded-2xl transition hover:-translate-y-0.5 hover:shadow-lg">
+  <a href="{{ product.get_absolute_url }}" class="block overflow-hidden bg-slate-100">
+    <img src="{{ product.cover_image_url }}"
+         alt="{% localized product 'title' %}"
+         class="product-cover w-full transition duration-300 hover:scale-105"
+         loading="lazy">
+  </a>
+  <div class="flex flex-1 flex-col gap-3 p-4">
+    <a href="{{ product.get_absolute_url }}" class="line-clamp-2 text-sm font-semibold text-slate-800 hover:text-sky-700">
+      {% localized product 'title' as full_title %}
+      {% if full_title|length > 50 %}{{ full_title|slice:":47" }}...{% else %}{{ full_title }}{% endif %}
+    </a>
+    <div class="flex items-center justify-between gap-2 text-sm">
+      <span class="star-gold" title="{{ product.average_rating }} / 5">{{ product.average_rating|stars }}</span>
+      <span class="text-slate-500">{{ product.average_rating }}</span>
+    </div>
+    <div class="mt-auto flex items-end justify-between gap-2">
+      <div>
+        {% if product.is_on_sale %}
+          <p class="price-strike text-xs">{{ product.price|money }}</p>
+          <p class="text-lg font-bold text-cyan-700">{{ product.sale_price|money }}</p>
+        {% else %}
+          <p class="text-lg font-bold text-slate-800">{{ product.price|money }}</p>
+        {% endif %}
+      </div>
+      <form method="post" action="{% url 'cart:add' product.id %}" data-add-to-cart-form>
+        {% csrf_token %}
+        <input type="hidden" name="quantity" value="1">
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% ui_button label=add_label type="submit" size="sm" %}
+      </form>
+    </div>
+  </div>
+</article>

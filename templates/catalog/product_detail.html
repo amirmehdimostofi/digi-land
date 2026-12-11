@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% localized product 'title' %}{% endblock %}
+
+{% block content %}
+{% trans "Add to cart" as add_to_cart_label %}
+{% trans "Write a review" as write_review_label %}
+{% trans "Sign in to review" as sign_in_review_label %}
+{% trans "Submit review" as submit_review_label %}
+
+<section class="grid gap-8 lg:grid-cols-2">
+  <div data-product-gallery class="panel-glass rounded-3xl p-4 sm:p-5">
+    <div class="relative overflow-hidden rounded-2xl bg-slate-100">
+      <img data-gallery-main
+           src="{{ gallery.0.image_url }}"
+           alt="{{ gallery.0.alt_text|default:product.title }}"
+           class="gallery-main w-full">
+      <button type="button" data-gallery-prev
+              class="absolute start-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-slate-700 shadow hover:bg-white">
+        <i data-lucide="chevron-left" class="h-5 w-5 rtl:rotate-180"></i>
+      </button>
+      <button type="button" data-gallery-next
+              class="absolute end-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-slate-700 shadow hover:bg-white">
+        <i data-lucide="chevron-right" class="h-5 w-5 rtl:rotate-180"></i>
+      </button>
+    </div>
+    <div class="mt-4 flex gap-3 overflow-x-auto pb-1">
+      {% for image in gallery %}
+        <button type="button"
+                data-gallery-thumb
+                data-src="{{ image.image_url }}"
+                data-alt="{{ image.alt_text|default:product.title }}"
+                class="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-slate-200 {% if forloop.first %}ring-2 ring-sky-500{% endif %}">
+          <img src="{{ image.image_url }}" alt="" class="h-full w-full object-cover">
+        </button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div>
+    <h1 class="text-3xl font-bold text-slate-900">{% localized product 'title' %}</h1>
+    <a href="#comments" class="mt-3 inline-flex items-center gap-2 text-sm text-sky-700 hover:underline">
+      <span class="star-gold">{{ product.average_rating|stars }}</span>
+      <span>{{ product.average_rating }} / 5 · {{ product.review_count }} {% trans "reviews" %}</span>
+    </a>
+
+    <div class="mt-5">
+      {% if product.is_on_sale %}
+        <p class="price-strike text-base">{{ product.price|money }}</p>
+        <p class="text-3xl font-bold text-cyan-700">{{ product.sale_price|money }}</p>
+        <p class="mt-1 text-sm text-emerald-700">{% trans "Best price while on sale" %}</p>
+      {% else %}
+        <p class="text-3xl font-bold text-slate-900">{{ product.price|money }}</p>
+      {% endif %}
+    </div>
+
+    <p class="mt-5 text-slate-600">{% localized product 'short_description' %}</p>
+
+    <form method="post" action="{% url 'cart:add' product.id %}" data-add-to-cart-form class="mt-6 flex flex-wrap items-end gap-3">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.path }}">
+      <div>
+        <label for="qty" class="mb-1 block text-sm font-medium text-slate-700">{% trans "Quantity" %}</label>
+        <input id="qty" type="number" name="quantity" min="1" value="1"
+               class="form-input w-28">
+      </div>
+      {% ui_button label=add_to_cart_label type="submit" size="lg" %}
+    </form>
+
+    <div class="mt-10">
+      <h2 class="text-xl font-semibold text-slate-900">{% trans "Details" %}</h2>
+      <p class="mt-3 whitespace-pre-line leading-relaxed text-slate-600">{% localized product 'details' %}</p>
+    </div>
+  </div>
+</section>
+
+<section id="comments" class="mt-14 scroll-mt-24">
+  <h2 class="text-2xl font-bold text-slate-900">{% trans "Ratings & comments" %}</h2>
+
+  <div class="panel-glass mt-5 rounded-3xl p-5 sm:p-6">
+    {% if user.is_authenticated %}
+      {% if can_review and review_form %}
+        <h3 class="font-semibold text-slate-800">{{ write_review_label }}</h3>
+        <form method="post" action="{% url 'reviews:create' product.id %}" class="mt-4 space-y-4">
+          {% csrf_token %}
+          <fieldset>
+            <legend class="mb-2 text-sm font-medium text-slate-700">{{ review_form.rating.label }}</legend>
+            <div class="rating-input">
+              {% for radio in review_form.rating %}
+                <label class="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm hover:border-sky-300">
+                  {{ radio.tag }} <span class="star-gold">★</span> {{ radio.choice_label }}
+                </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+          <div>
+            <label class="mb-1 block text-sm font-medium text-slate-700" for="{{ review_form.body.id_for_label }}">
+              {{ review_form.body.label }}
+            </label>
+            {{ review_form.body }}
+          </div>
+          {% ui_button label=submit_review_label type="submit" %}
+        </form>
+      {% else %}
+        <p class="text-sm text-slate-600">
+          {% trans "Purchase this product first to leave a review. You can review more than once after buying." %}
+        </p>
+      {% endif %}
+    {% else %}
+      <p class="text-sm text-slate-600 mb-3">
+        {% trans "Please sign in to write a comment. You will return to this page after login." %}
+      </p>
+      {% url 'reviews:gate' product.id as review_gate_url %}
+      {% ui_button label=sign_in_review_label href=review_gate_url %}
+    {% endif %}
+  </div>
+
+  <div class="mt-6 space-y-4">
+    {% for review in comments_page %}
+      <article class="panel-glass rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="font-medium text-slate-800">{{ review.user.phone }}</p>
+          <p class="star-gold text-sm">{{ review.rating|stars }} <span class="text-slate-500">{{ review.rating }}/5</span></p>
+        </div>
+        <p class="mt-2 text-slate-600">{{ review.body }}</p>
+        <p class="mt-2 text-xs text-slate-400">{{ review.created_at|date:"M j, Y H:i" }}</p>
+      </article>
+    {% empty %}
+      <p class="text-slate-500">{% trans "No comments yet." %}</p>
+    {% endfor %}
+  </div>
+
+  {% ui_pagination comments_page page_param="comments_page" %}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/gallery.js' %}"></script>
+{% endblock %}

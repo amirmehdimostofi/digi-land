@@ -1,0 +1,123 @@
+{% load i18n %}
+{% trans "Send message" as send_msg_label %}
+
+<div class="grid gap-6 lg:grid-cols-12">
+  <div class="space-y-4 lg:col-span-5">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wider text-sky-700">{% trans "Get in touch" %}</p>
+      <h2 class="mt-1 text-2xl font-bold text-slate-900">{% trans "Contact Us" %}</h2>
+      <p class="mt-2 text-sm text-slate-600">
+        {% trans "Have a question about a gadget, bulk digital cargo, or your order? Send us a message and we will respond quickly." %}
+      </p>
+    </div>
+
+    <div class="panel-glass space-y-3 rounded-2xl p-5 text-sm">
+      <div class="flex items-center gap-3">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700">
+          <i data-lucide="mail" class="h-4 w-4"></i>
+        </span>
+        <div>
+          <p class="text-xs text-slate-500">{% trans "Email" %}</p>
+          <p class="font-medium text-slate-800" dir="ltr">support@digiland.shop</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-100 text-cyan-700">
+          <i data-lucide="phone" class="h-4 w-4"></i>
+        </span>
+        <div>
+          <p class="text-xs text-slate-500">{% trans "Phone" %}</p>
+          <p class="font-medium text-slate-800" dir="ltr">+64 9 555 0199</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+          <i data-lucide="clock" class="h-4 w-4"></i>
+        </span>
+        <div>
+          <p class="text-xs text-slate-500">{% trans "Support hours" %}</p>
+          <p class="font-medium text-slate-800">{% trans "Mon – Sat, 9:00 AM – 8:00 PM" %}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-glass divide-y divide-slate-200/70 rounded-2xl p-4">
+      <details class="group py-2" open>
+        <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-slate-800">
+          <span>{% trans "How do I sign in or create an account?" %}</span>
+          <i data-lucide="plus" class="h-4 w-4 shrink-0 text-sky-600 transition group-open:rotate-45"></i>
+        </summary>
+        <p class="mt-2 text-xs leading-relaxed text-slate-600">
+          {% trans "Just enter your mobile number with your country code. We send a 5-digit code valid for 120 seconds — no password needed." %}
+        </p>
+      </details>
+      <details class="group py-2">
+        <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-slate-800">
+          <span>{% trans "Will I lose my cart if I sign in later?" %}</span>
+          <i data-lucide="plus" class="h-4 w-4 shrink-0 text-sky-600 transition group-open:rotate-45"></i>
+        </summary>
+        <p class="mt-2 text-xs leading-relaxed text-slate-600">
+          {% trans "No. Anything you add to your guest cart is automatically merged into your account when you sign in." %}
+        </p>
+      </details>
+      <details class="group py-2">
+        <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-slate-800">
+          <span>{% trans "Who can post product reviews?" %}</span>
+          <i data-lucide="plus" class="h-4 w-4 shrink-0 text-sky-600 transition group-open:rotate-45"></i>
+        </summary>
+        <p class="mt-2 text-xs leading-relaxed text-slate-600">
+          {% trans "Only signed-in customers who purchased the product can leave ratings and comments." %}
+        </p>
+      </details>
+    </div>
+  </div>
+
+  <div class="panel-glass rounded-3xl p-6 sm:p-8 lg:col-span-7">
+    <h3 class="text-lg font-bold text-slate-900">{% trans "Send us a message" %}</h3>
+    <form method="post" action="{% url 'pages:contact' %}" class="mt-5 space-y-4">
+      {% csrf_token %}
+      {% if contact_next %}
+        <input type="hidden" name="next" value="{{ contact_next }}">
+      {% endif %}
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label class="mb-1 block text-sm font-medium text-slate-700" for="{{ contact_form.name.id_for_label }}">
+            {{ contact_form.name.label }}
+          </label>
+          {{ contact_form.name }}
+          {% if contact_form.name.errors %}
+            <p class="mt-1 text-xs text-rose-600">{{ contact_form.name.errors|striptags }}</p>
+          {% endif %}
+        </div>
+        <div>
+          <label class="mb-1 block text-sm font-medium text-slate-700" for="{{ contact_form.contact.id_for_label }}">
+            {{ contact_form.contact.label }}
+          </label>
+          {{ contact_form.contact }}
+          {% if contact_form.contact.errors %}
+            <p class="mt-1 text-xs text-rose-600">{{ contact_form.contact.errors|striptags }}</p>
+          {% endif %}
+        </div>
+      </div>
+      <div>
+        <label class="mb-1 block text-sm font-medium text-slate-700" for="{{ contact_form.subject.id_for_label }}">
+          {{ contact_form.subject.label }}
+        </label>
+        {{ contact_form.subject }}
+        {% if contact_form.subject.errors %}
+          <p class="mt-1 text-xs text-rose-600">{{ contact_form.subject.errors|striptags }}</p>
+        {% endif %}
+      </div>
+      <div>
+        <label class="mb-1 block text-sm font-medium text-slate-700" for="{{ contact_form.message.id_for_label }}">
+          {{ contact_form.message.label }}
+        </label>
+        {{ contact_form.message }}
+        {% if contact_form.message.errors %}
+          <p class="mt-1 text-xs text-rose-600">{{ contact_form.message.errors|striptags }}</p>
+        {% endif %}
+      </div>
+      {% ui_button label=send_msg_label type="submit" size="lg" %}
+    </form>
+  </div>
+</div>

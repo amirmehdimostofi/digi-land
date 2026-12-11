@@ -1,0 +1,7 @@
+asgiref==3.13.0
+Django==5.2.20
+django-phonenumber-field==9.0.0
+phonenumbers==9.0.45
+pillow==13.0.0
+pycountry==26.2.16
+sqlparse==0.6.1

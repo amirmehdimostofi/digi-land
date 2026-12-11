@@ -1,0 +1,503 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Digi Land\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Phone number"
+msgstr "شماره موبایل"
+
+msgid "Include country code, e.g. +1 or +98"
+msgstr "کد کشور را وارد کنید، مثلاً +۱ یا +۹۸"
+
+msgid "Verification code"
+msgstr "کد تأیید"
+
+msgid "Sign in"
+msgstr "ورود"
+
+msgid "Sign out"
+msgstr "خروج"
+
+msgid "Cart"
+msgstr "سبد خرید"
+
+msgid "Digital gadgets, delivered with care."
+msgstr "گجت‌های دیجیتال، با دقت ارسال می‌شوند."
+
+msgid "Sign in / Sign up"
+msgstr "ورود / ثبت‌نام"
+
+msgid "Enter your mobile number with country code. New numbers get a profile automatically."
+msgstr "شماره موبایل را با کد کشور وارد کنید. برای شماره‌های جدید پروفایل ساخته می‌شود."
+
+msgid "Choose your country, then enter your mobile number. New numbers get a profile automatically."
+msgstr "کشور را انتخاب کنید، سپس شماره موبایل را وارد کنید. برای شماره‌های جدید پروفایل ساخته می‌شود."
+
+msgid "Country"
+msgstr "کشور"
+
+msgid "Search country…"
+msgstr "جستجوی کشور…"
+
+msgid "Enter the number without the country code."
+msgstr "شماره را بدون کد کشور وارد کنید."
+
+msgid "Phone number without country code"
+msgstr "شماره بدون کد کشور"
+
+msgid "Select country"
+msgstr "انتخاب کشور"
+
+msgid "Enter your phone number."
+msgstr "شماره تلفن را وارد کنید."
+
+msgid "Invalid phone number for the selected country."
+msgstr "شماره برای کشور انتخاب‌شده نامعتبر است."
+
+msgid "This phone number does not look valid."
+msgstr "این شماره معتبر به‌نظر نمی‌رسد."
+
+msgid "Enter a valid mobile number for the selected country."
+msgstr "یک شماره موبایل معتبر برای کشور انتخاب‌شده وارد کنید."
+
+msgid "Send code"
+msgstr "ارسال کد"
+
+msgid "Verify & continue"
+msgstr "تأیید و ادامه"
+
+msgid "Use a different number"
+msgstr "استفاده از شماره دیگر"
+
+msgid "Code sent to %(phone)s. Valid for 120 seconds."
+msgstr "کد به %(phone)s ارسال شد. اعتبار: ۱۲۰ ثانیه."
+
+msgid "Resend is available after the current code expires."
+msgstr "ارسال مجدد فقط پس از انقضای کد فعلی ممکن است."
+
+msgid "Verification code sent. Check your phone."
+msgstr "کد تأیید ارسال شد. تلفن خود را بررسی کنید."
+
+msgid "Verification code sent. Check your phone / server terminal."
+msgstr "کد تأیید ارسال شد. تلفن یا ترمینال سرور را بررسی کنید."
+
+msgid "Verification code sent. Development code: %(code)s"
+msgstr "کد تأیید ارسال شد. کد توسعه: %(code)s"
+
+msgid "Development code (still valid): %(code)s"
+msgstr "کد توسعه (هنوز معتبر است): %(code)s"
+
+msgid "Welcome to Digi Land! Your profile was created."
+msgstr "به دیجی‌لند خوش آمدید! پروفایل شما ساخته شد."
+
+msgid "Welcome back!"
+msgstr "خوش آمدید!"
+
+msgid "You have been signed out."
+msgstr "از حساب خارج شدید."
+
+msgid "Products"
+msgstr "محصولات"
+
+msgid "Phones, laptops, audio, wearables — curated digital cargo with honest pricing."
+msgstr "گوشی، لپ‌تاپ، صوتی و پوشیدنی — محموله دیجیتال منتخب با قیمت شفاف."
+
+msgid "All products"
+msgstr "همه محصولات"
+
+msgid "%(n)s gadgets available"
+msgstr "%(n)s گجت موجود است"
+
+msgid "No products yet."
+msgstr "هنوز محصولی نیست."
+
+msgid "Add"
+msgstr "افزودن"
+
+msgid "Add to cart"
+msgstr "افزودن به سبد"
+
+msgid "reviews"
+msgstr "نظر"
+
+msgid "Best price while on sale"
+msgstr "بهترین قیمت در حراج"
+
+msgid "Quantity"
+msgstr "تعداد"
+
+msgid "Details"
+msgstr "جزئیات"
+
+msgid "Ratings & comments"
+msgstr "امتیاز و نظرات"
+
+msgid "Write a review"
+msgstr "نوشتن نظر"
+
+msgid "Sign in to review"
+msgstr "ورود برای ثبت نظر"
+
+msgid "Submit review"
+msgstr "ثبت نظر"
+
+msgid "Purchase this product first to leave a review. You can review more than once after buying."
+msgstr "برای ثبت نظر ابتدا این محصول را خریداری کنید. پس از خرید می‌توانید بیش از یک بار نظر بدهید."
+
+msgid "Please sign in to write a comment. You will return to this page after login."
+msgstr "برای نوشتن نظر وارد شوید. پس از ورود به همین صفحه برمی‌گردید."
+
+msgid "No comments yet."
+msgstr "هنوز نظری ثبت نشده است."
+
+msgid "Shopping cart"
+msgstr "سبد خرید"
+
+msgid "Your saved cart — items added before login were kept."
+msgstr "سبد ذخیره‌شده شما — اقلام قبل از ورود حفظ شده‌اند."
+
+msgid "Guest cart — sign in anytime and we will keep these items."
+msgstr "سبد مهمان — هر زمان وارد شوید اقلام حفظ می‌شوند."
+
+msgid "Update"
+msgstr "به‌روزرسانی"
+
+msgid "Remove"
+msgstr "حذف"
+
+msgid "Complete purchase"
+msgstr "تکمیل خرید"
+
+msgid "Continue shopping"
+msgstr "ادامه خرید"
+
+msgid "Sign in to checkout"
+msgstr "ورود برای تسویه"
+
+msgid "each"
+msgstr "هر عدد"
+
+msgid "Subtotal"
+msgstr "جمع جزء"
+
+msgid "Your cart is empty."
+msgstr "سبد خرید شما خالی است."
+
+msgid "Pagination"
+msgstr "صفحه‌بندی"
+
+msgid "Previous"
+msgstr "قبلی"
+
+msgid "Next"
+msgstr "بعدی"
+
+msgid "“%(title)s” was added to your cart."
+msgstr "«%(title)s» به سبد خرید اضافه شد."
+
+msgid "Cart updated."
+msgstr "سبد خرید به‌روز شد."
+
+msgid "Item removed from cart."
+msgstr "کالا از سبد حذف شد."
+
+msgid "Purchase completed! Order #%(id)s — you can now review purchased products."
+msgstr "خرید انجام شد! سفارش #%(id)s — اکنون می‌توانید برای محصولات خریداری‌شده نظر بدهید."
+
+msgid "Thank you! Your review was published."
+msgstr "متشکریم! نظر شما منتشر شد."
+
+msgid "Please check your rating and comment."
+msgstr "لطفاً امتیاز و نظر خود را بررسی کنید."
+
+msgid "Only customers who purchased this product can leave a review."
+msgstr "فقط خریداران این محصول می‌توانند نظر ثبت کنند."
+
+msgid "Rating"
+msgstr "امتیاز"
+
+msgid "Comment"
+msgstr "نظر"
+
+msgid "Share your experience with this product…"
+msgstr "تجربه خود از این محصول را بنویسید…"
+
+msgid "Home"
+msgstr "خانه"
+
+msgid "Main navigation"
+msgstr "منوی اصلی"
+
+msgid "Best Sellers"
+msgstr "پرفروش‌ترین‌ها"
+
+msgid "Contact"
+msgstr "تماس"
+
+msgid "Contact Us"
+msgstr "تماس با ما"
+
+msgid "Shop all products"
+msgstr "مشاهده همه محصولات"
+
+msgid "Browse best sellers"
+msgstr "مشاهده پرفروش‌ترین‌ها"
+
+msgid "View all"
+msgstr "مشاهده همه"
+
+msgid "Send message"
+msgstr "ارسال پیام"
+
+msgid "View product"
+msgstr "مشاهده محصول"
+
+msgid "Next-gen digital gadgets, delivered to your door."
+msgstr "گجت‌های دیجیتال نسل جدید، تا درب منزل شما."
+
+msgid "Discover smartphones, ultrabooks, audio gear, wearables, and smart accessories — handpicked for reliability, fair pricing, and real buyer reviews."
+msgstr "گوشی‌های هوشمند، لپ‌تاپ، تجهیزات صوتی، پوشیدنی‌ها و لوازم جانبی هوشمند — انتخاب‌شده برای کیفیت، قیمت منصفانه و نظرات واقعی خریداران."
+
+msgid "Curated Gadgets"
+msgstr "گجت‌های منتخب"
+
+msgid "Categories"
+msgstr "دسته‌بندی‌ها"
+
+msgid "Buyer Rating"
+msgstr "امتیاز خریداران"
+
+msgid "Featured Deal"
+msgstr "پیشنهاد ویژه"
+
+msgid "Browse by category"
+msgstr "مرور بر اساس دسته‌بندی"
+
+msgid "Find the exact gadget you need"
+msgstr "دقیقاً همان گجتی که نیاز دارید را پیدا کنید"
+
+msgid "Explore full catalog"
+msgstr "مشاهده کاتالوگ کامل"
+
+msgid "%(n)s items"
+msgstr "%(n)s کالا"
+
+msgid "Customer favorites"
+msgstr "محبوب مشتریان"
+
+msgid "Picked for you"
+msgstr "پیشنهاد برای شما"
+
+msgid "Recommended & Trending"
+msgstr "پیشنهادی و پرطرفدار"
+
+msgid "Recommended"
+msgstr "پیشنهادی"
+
+msgid "Hot Deals"
+msgstr "تخفیف‌های داغ"
+
+msgid "New Arrivals"
+msgstr "جدیدترین‌ها"
+
+msgid "Fast Global Dispatch"
+msgstr "ارسال سریع جهانی"
+
+msgid "Carefully packed digital cargo shipped promptly with live tracking."
+msgstr "محموله‌های دیجیتال با بسته‌بندی ایمن و رهگیری لحظه‌ای ارسال می‌شوند."
+
+msgid "Quality Checked"
+msgstr "کنترل کیفیت شده"
+
+msgid "Every gadget passes authenticity and hardware inspection before dispatch."
+msgstr "هر گجت پیش از ارسال از نظر اصالت و سخت‌افزار بررسی می‌شود."
+
+msgid "Verified Buyer Reviews"
+msgstr "نظرات خریداران واقعی"
+
+msgid "Only real purchasers can post reviews, keeping ratings honest."
+msgstr "تنها خریداران واقعی امکان ثبت نظر دارند تا امتیازها شفاف بمانند."
+
+msgid "Responsive Support"
+msgstr "پشتیبانی پاسخگو"
+
+msgid "Reach us anytime in English or Persian for pre- and post-sale help."
+msgstr "در هر زمان به انگلیسی یا فارسی برای مشاوره پیش و پس از خرید با ما در تماس باشید."
+
+msgid "Loved by shoppers"
+msgstr "محبوب خریداران"
+
+msgid "What Our Customers Say"
+msgstr "نظرات مشتریان ما"
+
+msgid "Shop & share your review"
+msgstr "خرید کنید و نظر خود را بنویسید"
+
+msgid "Verified buyer"
+msgstr "خریدار تأییدشده"
+
+msgid "Ordered my laptop and earbuds together — arrived well-protected and exactly as described. The bilingual interface made checkout effortless."
+msgstr "لپ‌تاپ و ایرباد را با هم سفارش دادم — با بسته‌بندی عالی و دقیقاً مطابق توضیحات رسید. رابط دوزبانه خرید را بسیار آسان کرد."
+
+msgid "Great sale prices on smartwatches and audio gear. Signing in with my phone number took seconds and my cart items stayed right there."
+msgstr "قیمت‌های تخفیف‌خورده عالی روی ساعت هوشمند و محصولات صوتی. ورود با شماره موبایل چند ثانیه بیشتر طول نکشید و سبد خریدم حفظ شد."
+
+msgid "Clean product galleries, clear specs, and honest reviews. Digi Land is now my go-to store whenever I need a reliable gadget."
+msgstr "گالری محصولات تمیز، مشخصات شفاف و نظرات صادقانه. دیجی‌لند اکنون فروشگاه همیشگی من برای خرید گجت است."
+
+msgid "Sara K."
+msgstr "سارا ک."
+
+msgid "Daniel M."
+msgstr "دانیال م."
+
+msgid "Reza T."
+msgstr "رضا ت."
+
+msgid "Get in touch"
+msgstr "در ارتباط باشید"
+
+msgid "Have a question about a gadget, bulk digital cargo, or your order? Send us a message and we will respond quickly."
+msgstr "سؤالی درباره گجت، سفارش عمده یا خریدتان دارید؟ برای ما پیام بفرستید تا سریع پاسخ دهیم."
+
+msgid "Email"
+msgstr "ایمیل"
+
+msgid "Phone"
+msgstr "تلفن"
+
+msgid "Support hours"
+msgstr "ساعات پشتیبانی"
+
+msgid "Mon – Sat, 9:00 AM – 8:00 PM"
+msgstr "دوشنبه تا شنبه، ۹ صبح تا ۸ شب"
+
+msgid "How do I sign in or create an account?"
+msgstr "چگونه وارد شوم یا حساب بسازم؟"
+
+msgid "Just enter your mobile number with your country code. We send a 5-digit code valid for 120 seconds — no password needed."
+msgstr "کافیست شماره موبایل را با کد کشور وارد کنید. یک کد ۵ رقمی با اعتبار ۱۲۰ ثانیه ارسال می‌شود — نیازی به رمز عبور نیست."
+
+msgid "Will I lose my cart if I sign in later?"
+msgstr "اگر بعداً وارد شوم سبد خریدم از بین می‌رود؟"
+
+msgid "No. Anything you add to your guest cart is automatically merged into your account when you sign in."
+msgstr "خیر. هر کالایی که در حالت مهمان اضافه کنید پس از ورود به‌طور خودکار به حساب شما منتقل می‌شود."
+
+msgid "Who can post product reviews?"
+msgstr "چه کسانی می‌توانند نظر ثبت کنند؟"
+
+msgid "Only signed-in customers who purchased the product can leave ratings and comments."
+msgstr "فقط کاربران واردشده‌ای که محصول را خریداری کرده‌اند می‌توانند امتیاز و نظر ثبت کنند."
+
+msgid "Send us a message"
+msgstr "برای ما پیام بفرستید"
+
+msgid "Your name"
+msgstr "نام شما"
+
+msgid "Email or phone"
+msgstr "ایمیل یا شماره تماس"
+
+msgid "Subject"
+msgstr "موضوع"
+
+msgid "Message"
+msgstr "پیام"
+
+msgid "e.g. Alex Morgan"
+msgstr "مثلاً علی رضایی"
+
+msgid "you@example.com or +64…"
+msgstr "you@example.com یا +98…"
+
+msgid "Order inquiry, product question…"
+msgstr "پیگیری سفارش، سؤال درباره محصول…"
+
+msgid "Tell us how we can help…"
+msgstr "چگونه می‌توانیم کمکتان کنیم؟"
+
+msgid "Thanks for reaching out! Our team will get back to you shortly."
+msgstr "سپاس از تماس شما! تیم ما به‌زودی با شما ارتباط می‌گیرد."
+
+msgid "Please check the contact form fields and try again."
+msgstr "لطفاً فیلدهای فرم تماس را بررسی کرده و دوباره تلاش کنید."
+
+msgid "Back to Home"
+msgstr "بازگشت به خانه"
+
+msgid "Search"
+msgstr "جستجو"
+
+msgid "Search gadgets…"
+msgstr "جستجوی گجت‌ها…"
+
+msgid "Category"
+msgstr "دسته‌بندی"
+
+msgid "All categories"
+msgstr "همه دسته‌بندی‌ها"
+
+msgid "Price range ($)"
+msgstr "بازه قیمت (دلار)"
+
+msgid "Min"
+msgstr "حداقل"
+
+msgid "Max"
+msgstr "حداکثر"
+
+msgid "Minimum rating"
+msgstr "حداقل امتیاز"
+
+msgid "Any rating"
+msgstr "هر امتیازی"
+
+msgid "& up"
+msgstr "و بالاتر"
+
+msgid "Sort by"
+msgstr "مرتب‌سازی"
+
+msgid "Newest"
+msgstr "جدیدترین"
+
+msgid "Price: Low to High"
+msgstr "قیمت: کم به زیاد"
+
+msgid "Price: High to Low"
+msgstr "قیمت: زیاد به کم"
+
+msgid "Highest Rated"
+msgstr "بالاترین امتیاز"
+
+msgid "Most Commented"
+msgstr "پرنظرترین"
+
+msgid "On sale only"
+msgstr "فقط کالاهای حراجی"
+
+msgid "Has comments"
+msgstr "دارای نظر"
+
+msgid "In stock"
+msgstr "موجود در انبار"
+
+msgid "Apply filters"
+msgstr "اعمال فیلترها"
+
+msgid "Reset"
+msgstr "حذف فیلترها"
+
+msgid "No products matched your filters."
+msgstr "محصولی با فیلترهای انتخابی یافت نشد."
+
+msgid "Show all products"
+msgstr "نمایش همه محصولات"
+
+msgid "Questions about products, shipping, or your order? Our support team is here to help."
+msgstr "سؤالی درباره محصولات، ارسال یا سفارش خود دارید؟ تیم پشتیبانی ما آماده کمک به شماست."
